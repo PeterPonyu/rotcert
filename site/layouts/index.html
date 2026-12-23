@@ -9,7 +9,7 @@
 
   {{ .Content }}
 
-  <section class="glance" aria-label="Frozen glance numbers">
+  <section class="glance" aria-label="Key numbers">
     <!-- source: glance.yaml from tab:g1oos / tab:g2 -->
     {{ $g := .Site.Data.glance }}
     <div class="stat-grid">
@@ -37,7 +37,7 @@
     <a href="{{ "geometry/" | relURL }}">Why GWD</a>
     <a href="{{ "g1/" | relURL }}">G1 localization</a>
     <a href="{{ "g2/" | relURL }}">G2 recall</a>
-    <a href="{{ "evidence/" | relURL }}">Frozen evidence</a>
+    <a href="{{ "evidence/" | relURL }}">Evidence</a>
   </nav>
 </article>
 {{ end }}

@@ -111,5 +111,4 @@ see its [fixed revision](https://huggingface.co/PeterPonyu/rotcert-models/tree/a
 These later files are not retroactively included in the version 0.3.0 DOI.
 
 See `CITATION.cff`, `LICENSE` and [archive information](ZENODO.md) for citation and
-licensing. No new study, journal submission or publication decision is implied by
-this software release or its documentation updates.
+licensing.

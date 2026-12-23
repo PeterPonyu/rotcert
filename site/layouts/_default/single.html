@@ -1,10 +1,9 @@
 {{ define "main" }}
-<article class="page">
-  <header class="page-head">
-    <p class="kicker">{{ .Params.kicker | default "RotCert" }}</p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
-  </header>
-  {{ .Content }}
-</article>
+{{- if not .Params.hero }}
+<div class="wrap head">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Params.lede | markdownify }}</p>
+</div>
+{{- end }}
+{{ .Content }}
 {{ end }}

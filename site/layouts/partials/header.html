@@ -1,13 +1,16 @@
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="brand">
-    <a class="brand-mark" href="{{ .Site.Home.RelPermalink }}" aria-label="RotCert home">
-      <svg class="obb-glyph" viewBox="0 0 40 28" width="40" height="28" aria-hidden="true">
-        <rect x="6" y="8" width="28" height="12" rx="1" transform="rotate(-18 20 14)" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <line x1="31" y1="6" x2="34" y2="4" stroke="currentColor" stroke-width="1.6"/>
-      </svg>
-      <span>RotCert</span>
-    </a>
-  </div>
-  {{ partial "nav.html" . }}
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+<div class="top wrap">
+  <a class="name" href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}><svg viewBox="0 0 34 26" width="34" height="26" aria-hidden="true"><path d="M3 8.5h28v9H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><path d="M3 8.5h28v9H3z" transform="rotate(-24 17 13)" fill="none" stroke="var(--sig)" stroke-width="3"/></svg>RotCert</a>
+  <nav aria-label="Pages">
+    {{- $here := .RelPermalink }}
+    {{- range slice (slice "geometry/" "Geometry") (slice "g1/" "Location") (slice "g2/" "Recall") (slice "evidence/" "Results") (slice "limits/" "Limits") (slice "reproduce/" "Code and citation") }}
+    {{- $to := index . 0 | relURL }}
+    <a href="{{ $to }}"{{ if eq $to $here }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
+    {{- end }}
+  </nav>
+  <a class="home" href="https://peterponyu.github.io/">Zeyu Fu</a>
+  <button type="button" class="mode" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+</div>
+<div class="zebra" aria-hidden="true"></div>
 </header>

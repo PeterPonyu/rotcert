@@ -1,15 +1,25 @@
 <meta charset="utf-8">
+{{ with resources.Get "js/theme.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · RotCert{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+{{- $title := cond .IsHome .Site.Title (printf "%s · RotCert" .Title) }}
+{{- $text := .Description | default .Site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $text }}">
 <meta name="author" content="{{ .Site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta name="theme-color" content="#F7F5F0">
-{{ $css := resources.Get "css/main.css" | minify }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ $js := resources.Get "js/enhance.js" | minify }}
-<script defer src="{{ $js.RelPermalink }}"></script>
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $text }}">
+<meta property="og:image" content="{{ "og.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A container ship in a harbour, seen from above, with an orange box that is turned by twelve degrees.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/rotcert-sans-800.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/rotcert-sans-500.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with resources.Get "js/rotcert.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}

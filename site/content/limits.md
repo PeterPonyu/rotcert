@@ -1,19 +1,50 @@
 ---
-title: What is refused / not claimed
-kicker: Limits
-lede: Vacuous, finite-floor, and unreachable are first-class states. Several study limits are named, not hidden.
+title: "Limits"
+description: "What the certificates of RotCert do not cover: dependent scenes, refused classes, single training runs, and what the method does not claim."
+lede: "What the certificates assume, where they are refused, and what does not follow from the results."
 ---
 
-**DOTA exchangeability.** Overlapping crops break the scene-level i.i.d. story that conformal coverage assumes. G1 coverage on DOTA sits about 1–1.2 points below the 0.90 nominal. That is a diagnosed stress case, not a silent miss.
+{{< col "limits" >}}
+<section>
 
-**G2 power-floor refusals.** Most low-support classes refuse at (β, δ) = (0.20, 0.05). HRSC is 0/1. Refusing is the protocol, not a missing table entry.
+## Overlapping tiles in DOTA
 
-**Coverage-matched compactness is not universal.** It is a DIOR-R observation. DOTA is near parity; HRSC reverses.
+DOTA images are cut into overlapping tiles. This breaks the assumption that scenes are independent. In the first analysis, coverage on DOTA lies about 1 to 1.2 points below 0.90.
 
-**Holm-8 is descriptive.** One scalar pair per cell. It is not a license to banner “GWD always smaller.”
+</section>
+<section>
 
-**Single-seed DIOR-R training.** Detector weights are not a multi-seed zoo. Extension cells use reseeds of the conformal split, not retrained detectors.
+## Refused recall certificates
 
-**Detector reproduction gaps.** Oriented detectors are sealed inputs. RotCert does not claim a drop-in training stack.
+Most classes with few images are refused at β = 0.20 and δ = 0.05, and the single class of HRSC2016-MS as well. A refusal is a result: the data do not support the statement.
 
-**Not claimed.** A new detector loss. Universal compactness of GWD. A live recomputation of conformal quantiles in the browser.
+</section>
+<section>
+
+## Size of the sets
+
+The sets are not always the smallest. Compared at equal coverage, they are more compact on DIOR-R, about equal on DOTA-v1.0, and larger on HRSC2016-MS. The eight tests of these ratios (Holm) are descriptive, because each rests on one pair of numbers.
+
+</section>
+<section>
+
+## One training run per detector
+
+The DIOR-R detectors were trained once. Repeats draw new splits for the calibration; they do not train new detectors.
+
+</section>
+<section>
+
+## Detectors are taken as they are
+
+RotCert starts from the boxes that a trained detector gives. It is not a training package, and the scores of the detectors can differ from those of their original papers.
+
+</section>
+<section>
+
+## Found objects only
+
+The location certificate speaks about objects that the detector has found. False alarms are outside both certificates.
+
+</section>
+{{< /col >}}

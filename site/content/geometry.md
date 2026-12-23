@@ -1,18 +1,31 @@
 ---
-title: Why GWD
-kicker: Geometry
-lede: The angle of an oriented box is not a Euclidean coordinate. Coordinate-wise conformalization is misspecified at the seam and at squares.
+title: "Why the angle needs its own distance"
+description: "Half a turn gives the same rotated box, and a square has no heading. The Gaussian Wasserstein distance handles both; turn a box past 90 degrees to see it."
+lede: "Half a turn gives the same box, and a square has no heading at all. Comparing centre, width, height and angle one by one breaks in both cases."
+hero: true
 ---
 
-An oriented box reports heading on ℝ/πℤ. Adding 90° can leave the same rectangle. Near-square boxes make heading unidentifiable. Treating (x, y, w, h, θ) as five independent axes therefore opens a **coordinate gap**: the nonconformity can jump when the representation wraps, even if the physical box barely moved.
+{{< seam >}}
 
-Gaussian–Wasserstein distance (GWD) is used here **only as a nonconformity score**. It is seam-continuous and square-safe. RotCert does not claim a new detector loss.
+{{< col "cols" >}}
+<section>
 
-{{< geometry-widget >}}
+## The distance
 
-<figure class="web-fig">
-  <img src="{{< static "web-figures/obb-schematic.svg" >}}" width="640" height="280" alt="Two oriented boxes, a GWD disk around the predicted center, and an orange seam marker on the heading circle.">
-  <figcaption>Static fallback: elongated seam (left) versus near-square unconstrained heading (right). The green disk is the GWD ball reported as a center-offset radius; the wedge is omitted when heading is unconstrained.</figcaption>
-</figure>
+RotCert compares two boxes with the Gaussian Wasserstein distance (GWD). Each box is replaced by a normal distribution with the same centre *c*; its spread Σ holds half the width and half the height, turned by the angle.
 
-Naive coordinate-wise coverage is **regime-dependent** (angle strata), not a universal failure of every baseline. That comparison is scoped; this page does not promote “GWD always smaller.”
+<p class="formula">GWD² = |<i>c</i>₁ − <i>c</i>₂|² + tr(<i>Σ</i>₁ + <i>Σ</i>₂ − 2(<i>Σ</i>₁<sup>½</sup> <i>Σ</i>₂ <i>Σ</i>₁<sup>½</sup>)<sup>½</sup>)<br><i>Σ</i> = <i>R</i>(<i>θ</i>) diag(<i>w</i>² ⁄ 4, <i>h</i>² ⁄ 4) <i>R</i>(<i>θ</i>)<sup>T</sup></p>
+
+</section>
+<section>
+
+## What follows from it
+
+- A box that is only shifted by 5 m has a distance of 5 m.
+- A turn by 180° changes nothing, because Σ is the same.
+- For a square, Σ is the same in every direction. Any turn gives the distance 0.
+
+RotCert uses the distance as a score that ranks errors. It is not a new training loss for detectors. Comparing the coordinates one by one does not fail in every case either: how well it covers depends on the range of angles.
+
+</section>
+{{< /col >}}

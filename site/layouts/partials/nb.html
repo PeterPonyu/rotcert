@@ -1,0 +1,4 @@
+{{- /* keep names such as R-CNN or DIOR-R on one line */ -}}
+{{- $out := slice -}}
+{{- range split . " " }}{{ if in . "-" }}{{ $out = $out | append (printf "<span class=nb>%s</span>" .) }}{{ else }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return (delimit $out " " | safeHTML) -}}

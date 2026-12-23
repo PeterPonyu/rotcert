@@ -1,43 +1,68 @@
 {{ define "main" }}
-<article class="page thesis">
-  <header class="page-head">
-    <p class="kicker">GWD · G1 · G2 · refuse</p>
-    <h1>{{ .Title }}</h1>
-    <p class="status-line">{{ .Site.Params.status }}</p>
-    <p class="byline">{{ .Site.Params.author }} · ORCID {{ .Site.Params.orcid }}</p>
-  </header>
+<div class="hero">
+  <div class="side">
+    <h1>How far off is the box?</h1>
+    <p>A detector marks ships, vehicles and tanks in aerial images with rotated boxes. It does not say how far the true box may lie, or how many objects it misses. RotCert adds both, with a stated probability, and refuses where the data are too few.</p>
+    <fieldset class="pick">
+      <legend>Object</legend>
+      <label><input type="radio" name="object" value="ship" checked><b style="width:62px;height:9px"></b><span>Ship</span><small>7 : 1</small></label>
+      <label><input type="radio" name="object" value="tug"><b style="width:42px;height:16px"></b><span>Tug</span><small>2.6 : 1</small></label>
+      <label><input type="radio" name="object" value="tank"><b style="width:20px"></b><span>Tank</span><small>1 : 1</small></label>
+    </fieldset>
+    <label class="turn"><span>Turn the orange box</span><input type="range" id="angle" min="-90" max="90" step="0.5" value="12"></label>
+    <dl class="nums">
+      <dt>Turned by</dt><dt>Overlap (IoU)</dt>
+      <dd id="deg">12°</dd><dd id="iou">0.47</dd>
+    </dl>
+    <p class="verdict" id="verdict" aria-live="polite">Below 0.5, the object counts as missed.</p>
+    <svg class="plot" id="curve" role="img" aria-labelledby="curve-t" height="172"><title id="curve-t">Overlap against angle error for the ship, the tug and the tank.</title></svg>
+  </div>
+  <div class="map">
+    <svg id="world" viewBox="-300 -230 600 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A harbour seen from above: a container ship pulled by a tug, a quay with containers, and storage tanks.">{{ partial "harbour.html" . }}</svg>
+    <svg id="over" class="over" aria-hidden="true"></svg>
+  </div>
+</div>
+<div class="wrap under">
+  <p class="note">The dashed box is the true one. Overlap is the shared area divided by the joint area, computed exactly from the two boxes. The light sector shows how far the box may turn before the overlap falls below 0.5. Drawing, not data.</p>
+</div>
 
-  {{ .Content }}
-
-  <section class="glance" aria-label="Key numbers">
-    <!-- source: glance.yaml from tab:g1oos / tab:g2 -->
-    {{ $g := .Site.Data.glance }}
-    <div class="stat-grid">
-      <article class="stat-card">
-        <p class="stat-num">{{ $g.cells }}</p>
-        <p class="stat-label">G1 cells</p>
-        <p class="stat-note">{{ $g.datasets }} datasets · {{ $g.detectors }} detector families</p>
-      </article>
-      <article class="stat-card">
-        <p class="stat-num">{{ $g.dior_g1 }}</p>
-        <p class="stat-label">DIOR-R classes G1-certified</p>
-        <p class="stat-note">{{ $g.dior_g1_note }}</p>
-      </article>
-      <article class="stat-card">
-        <p class="stat-num">G2</p>
-        <p class="stat-label">(&beta;,&delta;)=({{ $g.g2_beta }}, {{ $g.g2_delta }})</p>
-        <p class="stat-note">DOTA pilot {{ $g.g2_dota }} · DIOR-R S2A-Net {{ $g.g2_s2anet }} · HRSC {{ $g.g2_hrsc }}</p>
-      </article>
-    </div>
+{{- $g := .Site.Data.glance }}
+<div class="wrap cols">
+  <section>
+    <h2>Where the true box may lie</h2>
+    <p>For each class RotCert sets one radius from objects whose true box is known. With α = {{ $g.alpha }}, the true box of a new object lies within it with a probability of at least 90 %, if the new object and the known ones are exchangeable. The distance behind it does not jump when a heading passes 90°, and it ignores the turn of a square.</p>
+    <p class="more"><a href="{{ "g1/" | relURL }}">Location certificate</a> <a href="{{ "geometry/" | relURL }}">Why the angle needs its own distance</a></p>
   </section>
+  <section>
+    <h2>How many objects are missed</h2>
+    <p>For a confidence threshold, at most a share β = {{ $g.g2_beta }} of the objects of a class is missed on average per image, stated with confidence 1 − δ = 0.95. With too few images, or too many misses, RotCert refuses and says how many more images, or which larger β, it would take.</p>
+    <p class="more"><a href="{{ "g2/" | relURL }}">Recall certificate</a> <a href="{{ "limits/" | relURL }}">Limits</a></p>
+  </section>
+</div>
 
-  {{ partial "pipeline.html" . }}
-
-  <nav class="next-links" aria-label="Continue">
-    <a href="{{ "geometry/" | relURL }}">Why GWD</a>
-    <a href="{{ "g1/" | relURL }}">G1 localization</a>
-    <a href="{{ "g2/" | relURL }}">G2 recall</a>
-    <a href="{{ "evidence/" | relURL }}">Evidence</a>
-  </nav>
-</article>
+<div class="wrap cols wide-left">
+  <section>
+    <h2>Classes with a certificate</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Classes with a certificate in the first analysis">
+    <table class="tab glance">
+      <thead><tr><th scope="col">Certificate</th><th scope="col">Data set and detector</th><th scope="col" colspan="2">Classes</th></tr></thead>
+      <tbody>
+      {{- range slice (slice "Location" "DIOR-R, each of four detectors" $g.dior_g1) (slice "Recall" "DIOR-R, S2A-Net" $g.g2_s2anet) (slice "Recall" "DOTA-v1.0, RTMDet-R" $g.g2_dota) (slice "Recall" "HRSC2016-MS" $g.g2_hrsc) }}
+      {{- $f := split (index . 2) "/" }}
+        <tr><th scope="row">{{ index . 0 }}</th><td class="who">{{ partial "nb.html" (index . 1) }}</td><td class="tal">{{ partial "tally.html" (dict "yes" (int (index $f 0)) "n" (int (index $f 1))) }}</td><td class="num">{{ index $f 0 }} of {{ index $f 1 }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Filled: certificate. Dashed: refused. Location at α = {{ $g.alpha }}, recall at β = {{ $g.g2_beta }} and δ = {{ $g.g2_delta }}. The full record has {{ $g.cells }} pairs of detector and data set, {{ $g.datasets }} data sets and {{ $g.detectors }} types of detector: <a href="{{ "evidence/" | relURL }}">results</a>.</p>
+  </section>
+  <section>
+    <h2>The article</h2>
+    <p class="ref">Zeyu Fu. <b>Angle-aware conformal certification for oriented object detection in optical aerial imagery.</b> Pattern Recognition 186 (2027) 115454.<br><a href="{{ .Site.Params.article }}">doi:10.1016/j.patcog.2026.115454</a></p>
+    <p>It calibrates by source scene, so that the objects of one scene may depend on each other, and is evaluated on <span class="nb">DIOR-R</span>, <span class="nb">DOTA-v1.0</span>, HRSID, DroneVehicle and CODrone. No general advantage over other distances is claimed.</p>
+    <p class="more"><a href="{{ .Site.Params.zenodo }}">Software 0.3.0 on Zenodo</a> <a href="{{ .Site.Params.github }}">Code on GitHub</a> <a href="https://huggingface.co/PeterPonyu/rotcert-models">Evaluated models</a> <a href="{{ "reproduce/#cite" | relURL }}">BibTeX</a></p>
+    <p>ORCID <a href="https://orcid.org/{{ .Site.Params.orcid }}">{{ .Site.Params.orcid }}</a></p>
+  </section>
+</div>
+<div class="wrap">{{ partial "first.html" . }}</div>
 {{ end }}

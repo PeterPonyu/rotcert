@@ -1,0 +1,3 @@
+{{- /* small rotated boxes, one per class: filled = certificate, dashed = refused */ -}}
+{{- $w := mul (cond (lt .n 20) .n 20) 17 -}}
+<svg class="tally" viewBox="0 0 {{ $w }} 20" width="{{ $w }}" height="20" aria-hidden="true">{{ $yes := .yes }}{{ range $i := seq .n }}<path{{ if le $i $yes }} class="yes"{{ end }} transform="translate({{ sub (mul $i 17) 8.5 }} 10) rotate(-24)" d="M-6.5 -3H6.5V3H-6.5z"/>{{ end }}</svg>

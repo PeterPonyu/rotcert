@@ -1,0 +1,18 @@
+{{ $to := .Params.forward | relURL -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} · RotCert</title>
+<meta name="description" content="{{ .Description }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ $to }}">
+<link rel="canonical" href="{{ .Params.forward | absURL }}">
+<meta property="og:title" content="{{ .Title }} · RotCert">
+<meta property="og:image" content="{{ "og.png" | absURL }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body><main class="wrap head"><h1>{{ .Title }}</h1><p>This part has moved to <a href="{{ $to }}">{{ .Params.to }}</a>.</p></main></body>
+</html>

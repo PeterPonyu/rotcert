@@ -1,8 +1,13 @@
 # RotCert
 
 RotCert provides angle-aware conformal certification and reliability diagnostics
-for oriented object detection. It supports the article *Angle-aware conformal
-certification for oriented object detection in optical aerial imagery*.
+for oriented object detection. It supports the article:
+
+> Zeyu Fu. *Angle-aware conformal certification for oriented object detection in
+> optical aerial imagery*. Pattern Recognition 186 (2027) 115454.
+> [doi:10.1016/j.patcog.2026.115454](https://doi.org/10.1016/j.patcog.2026.115454)
+
+The page <https://peterponyu.github.io/rotcert/> explains the method with drawings to try out.
 
 The published version 0.3.0 contains the numerical package, analysis programs,
 reported aggregate results and table inputs, together with historical results
@@ -110,5 +115,5 @@ verification. It is not a complete training-resume or full-paper replay bundle;
 see its [fixed revision](https://huggingface.co/PeterPonyu/rotcert-models/tree/a6303b7ab4effbe6cdde6757bd350bb9e5a802d7) and [model manifest](https://huggingface.co/PeterPonyu/rotcert-models/blob/a6303b7ab4effbe6cdde6757bd350bb9e5a802d7/MANIFEST.json).
 These later files are not retroactively included in the version 0.3.0 DOI.
 
-See `CITATION.cff`, `LICENSE` and [archive information](ZENODO.md) for citation and
+Please cite the article above. See `CITATION.cff`, `LICENSE` and [archive information](ZENODO.md) for citation and
 licensing.

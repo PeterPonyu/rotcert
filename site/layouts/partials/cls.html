@@ -1,0 +1,4 @@
+{{- $m := dict "tenniscourt" "tennis court" "basketballcourt" "basketball court" "groundtrackfield" "ground track field" "baseballfield" "baseball field" "golffield" "golf field" "storagetank" "storage tank" "trainstation" "train station" -}}
+{{- $n := replace . "-" " " -}}
+{{- with index $m . }}{{ $n = . }}{{ end -}}
+{{- return $n -}}

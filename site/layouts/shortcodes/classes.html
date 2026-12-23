@@ -1,0 +1,13 @@
+<div class="wrap">
+<div class="scroll" tabindex="0" role="region" aria-label="The 20 classes of DIOR-R">
+<table class="tab classes sort">
+  <thead><tr><th scope="col" rowspan="2"><button type="button">Class</button></th><th scope="col" rowspan="2" aria-sort="descending"><button type="button">Objects for calibration</button></th><th scope="colgroup" colspan="2">Coverage of the location certificate</th><th scope="colgroup" colspan="2">Recall certificate</th></tr>
+  <tr><th scope="col">Oriented R-CNN</th><th scope="col">RTMDet-R</th><th scope="col">Oriented R-CNN</th><th scope="col">RTMDet-R</th></tr></thead>
+  <tbody>
+  {{- range .Site.Data.dior_classes.classes }}
+  <tr><th scope="row">{{ partial "cls.html" .name }}</th><td class="num" data-v="{{ .n_cal }}">{{ lang.FormatNumber 0 .n_cal }}</td><td class="num">{{ printf "%.3f" .orcnn }}</td><td class="num">{{ printf "%.3f" .rtmdet }}</td>{{ range slice .g2_orcnn .g2_rtmdet }}<td>{{ partial "tally.html" (dict "yes" (cond (eq . "certified") 1 0) "n" 1) }} {{ cond (eq . "certified") "yes" "refused" }}</td>{{ end }}</tr>
+  {{- end }}
+  </tbody>
+</table>
+</div>
+</div>

@@ -1,0 +1,20 @@
+{{ $d := .Site.Data.g2_cells }}
+<div class="wrap">
+<fieldset class="switch"><legend>Largest accepted miss share β</legend>
+  <label><input type="radio" name="beta" value="020" checked><span>0.20</span></label><label><input type="radio" name="beta" value="025"><span>0.25</span></label><label><input type="radio" name="beta" value="030"><span>0.30</span></label><label><input type="radio" name="beta" value="040"><span>0.40</span></label>
+</fieldset>
+<div class="scroll" tabindex="0" role="region" aria-label="Classes with a recall certificate">
+<table class="tab recall">
+  <thead><tr><th scope="col">Data set and detector</th><th scope="col">Classes with a certificate</th><th scope="col"></th><th scope="col" class="only020">Too few images</th><th scope="col" class="only020">Out of reach</th><th scope="col" class="only020">At β = 0.20</th></tr></thead>
+  <tbody>
+  {{- range $d.cells }}
+  <tr data-n="{{ .total }}" data-at='{"020":{{ .certified }},"025":{{ .at_025 }},"030":{{ .at_030 }},"040":{{ .at_040 }}}'>
+    <th scope="row">{{ partial "nb.html" .label }}</th><td>{{ partial "tally.html" (dict "yes" .certified "n" .total) }}</td><td class="count">{{ .certified }} of {{ .total }}</td>
+    <td class="num few"><span class="split">{{ .finite_floor }}</span></td><td class="num far"><span class="split">{{ .unreachable }}</span></td>
+    <td class="small why"><span class="split">{{ with .classes }}{{ $c := slice }}{{ range split . ", " }}{{ $c = $c | append (partial "cls.html" .) }}{{ end }}{{ delimit $c ", " }}{{ end }}{{ with .refuse }}{{ replace (replace . "power floor (" "") "realized risk" "observed miss share" | strings.TrimSuffix ")" | replaceRE `^(\d+)(\d{3}) ` "$1,$2 " }}{{ end }}</span></td></tr>
+  {{- end }}
+  </tbody>
+</table>
+</div>
+<p class="note">Filled: certificate at confidence 1 − δ = 0.95. Dashed: refused. The counts at the four values of β are stored results; nothing is computed here. The reasons for a refusal were recorded at β = 0.20.</p>
+</div>

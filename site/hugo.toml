@@ -1,6 +1,6 @@
 baseURL = "https://peterponyu.github.io/rotcert/"
-languageCode = "en-us"
-title = "Angle-aware conformal certification for oriented object detection in aerial imagery"
+languageCode = "en"
+title = "RotCert: angle-aware conformal certification for oriented object detection"
 enableRobotsTXT = true
 canonifyURLs = false
 disableHugoGeneratorInject = true
@@ -15,8 +15,7 @@ typographer = true
 [params]
 author = "Zeyu Fu"
 orcid = "0009-0001-8329-0108"
-status = "GWD score · G1 ball · G2 refuse"
 github = "https://github.com/PeterPonyu/rotcert"
 zenodo = "https://doi.org/10.5281/zenodo.23184005"
-doi = "10.5281/zenodo.23184005"
-description = "Seam-continuous GWD nonconformity, Mondrian G1 localization certificates, and Learn-then-Test G2 recall certificates with refuse gates for oriented boxes."
+article = "https://doi.org/10.1016/j.patcog.2026.115454"
+description = "How far may the true box lie from a predicted one, and how many objects are missed? Code, data and explanations for the article in Pattern Recognition."

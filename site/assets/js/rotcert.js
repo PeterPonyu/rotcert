@@ -80,7 +80,7 @@
       for (const [k, q] of Object.entries(O)) { const on = k === cur, [d, , dy] = at[k]; g += el('path', { d: path(q.curve.map((c, i) => [x(i / 2), y(c)])), fill: 'none', stroke: on ? 'var(--ink)' : 'var(--soft)', 'stroke-width': on ? 4 : 1.6 }) + el('text', { x: x(d), y: y(q.f(d)) + dy, 'font-weight': on ? 800 : 500, 'text-anchor': 'middle' }, q.name); }
       if (o.half < 90) g += el('line', { x1: x(o.half), x2: x(o.half), y1: y(.5), y2: y(0), stroke: 'var(--ink)', 'stroke-dasharray': '2 4' }) + el('text', { class: 'cased', x: x(o.half) + 5, y: y(0) - 6, 'font-weight': 600 }, `${o.half.toFixed(0)}°`);
       g += el('circle', { cx: x(Math.abs(deg)), cy: y(v), r: 8.5, fill: 'var(--sig)', stroke: 'var(--page)', 'stroke-width': 3 });
-      chart.innerHTML = `<title id="curve-t">Overlap against angle error for the ship, the tug and the tank. The ${o.name} turned by ${num(deg)} degrees has an overlap of ${v.toFixed(2)}.</title>` + g;
+      chart.innerHTML = `<title id="curve-t">Overlap against angle error for the ship, the tug and the tank. The ${o.name} at an angle error of ${num(deg)} degrees has an overlap of ${v.toFixed(2)}.</title>` + g;
     }
 
     const turn = (e) => { const r = over.getBoundingClientRect(), o = O[cur]; let d = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) / D - o.t - grab; d = ((d + 90) % 180 + 180) % 180 - 90; deg = Math.round(d * 2) / 2; draw(); };
@@ -111,12 +111,12 @@
       g += two('path', { d: box(truth), fill: 'none', 'stroke-dasharray': '9 7' }, 2.6) + `<g class="grab">${el('path', { d: box(p), fill: 'var(--sig)', 'fill-opacity': .16, stroke: '#3a1200', 'stroke-opacity': .45, 'stroke-width': 8, 'stroke-linejoin': 'round' })}${el('path', { d: `${box(p)}M${polar(X, Y, w * s / 2, p).join(' ')}L${hx} ${hy}`, fill: 'none', stroke: 'var(--sig)', 'stroke-width': 4.5, 'stroke-linejoin': 'round' })}${el('circle', { cx: hx, cy: hy, r: 26, fill: 'transparent' })}${el('circle', { cx: hx, cy: hy, r: 15, fill: 'var(--sig)', stroke: '#fff', 'stroke-width': 4 })}</g>`;
       seam.innerHTML = g + scaleBar(W, H, s, [2, 5, 10, 20]);
       $('seam-p').textContent = deg1(p); $('seam-d').textContent = deg1(diff); $('seam-g').textContent = `${v.toFixed(1)} m`;
-      slider.value = p; slider.setAttribute('aria-valuetext', `written heading ${p} degrees, difference of the numbers ${diff} degrees, Gaussian Wasserstein distance ${v.toFixed(1)} metres`);
+      slider.value = p; slider.setAttribute('aria-valuetext', `heading ${p} degrees, difference of the angles ${diff} degrees, Gaussian Wasserstein distance ${v.toFixed(1)} metres`);
       const w2 = plot.clientWidth, h2 = plot.clientHeight, L = 46, Rr = 46, T = 28, B = 28, x = (d) => L + (d + 90) / 180 * (w2 - L - Rr), y1 = (q) => h2 - B - q / 180 * (h2 - T - B), y2 = (q) => y1(q * 12), all = Array.from({ length: 181 }, (_, i) => i - 90);
       let q = ''; for (const d of [0, 60, 120, 180]) q += el('line', { x1: L, x2: w2 - Rr, y1: y1(d), y2: y1(d), stroke: 'var(--line)' }) + el('text', { x: L - 8, y: y1(d) + 5, 'text-anchor': 'end' }, `${d}°`) + el('text', { x: w2 - Rr + 8, y: y1(d) + 5, fill: 'var(--sigt)' }, `${d / 12} m`);
       for (const d of [-90, -45, 0, 45, 90]) q += el('text', { x: x(d), y: h2 - 5, 'text-anchor': 'middle' }, deg1(d));
       q += el('path', { d: path(all.map((d) => [x(d), y1(Math.abs(d - truth))])), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5 }) + el('path', { d: path(all.map((d) => [x(d), y2(G(d))])), fill: 'none', stroke: 'var(--sig)', 'stroke-width': 4 });
-      q += el('text', { x: L, y: 14, 'font-weight': 600 }, 'Difference of the two numbers') + el('text', { x: w2 - Rr, y: 14, 'text-anchor': 'end', 'font-weight': 600, fill: 'var(--sigt)' }, 'GWD');
+      q += el('text', { x: L, y: 14, 'font-weight': 600 }, 'Difference of the angles') + el('text', { x: w2 - Rr, y: 14, 'text-anchor': 'end', 'font-weight': 600, fill: 'var(--sigt)' }, 'GWD');
       q += el('circle', { cx: x(p), cy: y1(diff), r: 7.5, fill: 'var(--ink)', stroke: 'var(--page)', 'stroke-width': 3 }) + el('circle', { cx: x(p), cy: y2(v), r: 8.5, fill: 'var(--sig)', stroke: 'var(--page)', 'stroke-width': 3 });
       plot.innerHTML = plot.querySelector('title').outerHTML + q;
     };
@@ -176,8 +176,8 @@
       else g += bar(r - 1, 9, { fill: 'none', stroke: 'var(--sig)', 'stroke-width': 2.5, 'stroke-dasharray': '5 5' });
       g += el('text', { x: Math.min(W - 2, mid + (side === 'end' ? step / 2 : 0)), y: H - 6, 'text-anchor': side, 'font-weight': 600 }, `number ${r}`) + (r > 6 ? el('text', { x: L + step / 2, y: H - 6, 'text-anchor': 'middle' }, '1') : '');
       rank.innerHTML = rank.querySelector('title').outerHTML + g; $('rank-out').textContent = n;
-      $('rank-text').textContent = ok ? `${n} objects: the radius is distance number ${r} of ${n}, from short to long.` : `${n} objects: it would have to be distance number ${r}, and there are only ${n}. RotCert refuses.`;
-      slider.setAttribute('aria-valuetext', `${n} objects, ${ok ? `radius is distance number ${r}` : 'refused'}`);
+      $('rank-text').textContent = ok ? `${n} objects: the radius is distance number ${r} of ${n} in ascending order.` : `${n} objects: distance number ${r} would be required. No radius is given.`;
+      slider.setAttribute('aria-valuetext', `${n} objects, ${ok ? `radius is distance number ${r}` : 'no radius'}`);
     };
     slider.addEventListener('input', draw); new ResizeObserver(draw).observe(rank); draw();
   })();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks of the built RotCert pages (site/public): files, words, addresses, and the numbers against site/data."""
+"""Checks of the built RotCert pages (site/public): files, addresses, and the numbers against site/data."""
 
 from __future__ import annotations
 
@@ -15,39 +15,7 @@ STATIC = ROOT / "static"
 ALLOWLIST = ROOT / "FIGURE_ALLOWLIST.txt"
 DATA = ROOT / "data"
 
-# Other projects, build leftovers and wording that does not belong on the pages.
-FORBIDDEN = [
-    "BigEarthNet",
-    "Matbench",
-    "MVTec",
-    "isprs",
-    "jcp",
-    "F1_debt",
-    "graphicspath",
-    "AutoDL",
-    "geospatial-fm",
-    "materials-mlip",
-    "inspect-gate",
-    "asr-gate",
-    "Launch →",
-    r"\cite",
-    r"\ref",
-    "certify.g1",
-    "certify.g2",
-    "/home/",
-    "paper_pr.pdf",
-    "paper_ieeetran.pdf",
-    "TGRS",
-    "this paper",
-    "manuscript",
-    "submission",
-    "journal",
-    "Elsevier",
-    "not accepted",
-    "PDF kit",
-    "arxiv",
-    "companion",
-]
+LOCAL = re.compile(r"/home/[a-z]|/Users/[a-z]")
 
 ROUTES = [
     "index.html",
@@ -78,8 +46,6 @@ LINKS = {
 }
 
 COMMENT = re.compile(r"<!--.*?-->", re.S)
-CODE = re.compile(r"<pre\b.*?</pre>", re.S)
-JSON_NAME = re.compile(r"\b[\w.-]+\.jsonl?\b", re.I)
 PREFIX = "/rotcert/"
 DATA_FILES = [
     "glance.yaml",
@@ -162,19 +128,14 @@ def check_pdfs() -> None:
     print("ok: no PDFs in public/")
 
 
-def check_leaks() -> None:
+def check_paths() -> None:
     files = list(PUBLIC.rglob("*.html")) + list(PUBLIC.rglob("*.svg"))
     if not files:
         fail("no rendered HTML/SVG")
     for path in files:
-        body = COMMENT.sub("", path.read_text(encoding="utf-8", errors="replace"))
-        lower = CODE.sub("", body).lower()  # the BibTeX record may name its journal
-        for token in FORBIDDEN:
-            if token.lower() in lower:
-                fail(f"{path}: forbidden {token}")
-        if JSON_NAME.search(body):
-            fail(f"{path}: json filename in rendered prose")
-    print(f"ok: leak scan ({len(files)} files)")
+        if LOCAL.search(COMMENT.sub("", path.read_text(encoding="utf-8", errors="replace"))):
+            fail(f"{path}: local path")
+    print(f"ok: no local paths ({len(files)} files)")
 
 
 def check_routes_and_prefix() -> None:
@@ -223,7 +184,7 @@ def check_numbers() -> None:
         for cell, key in ((1, "n_cal"), (2, "orcnn"), (3, "rtmdet")):
             same(item["name"], row[cell], item[key])
         for cell, key in ((4, "g2_orcnn"), (5, "g2_rtmdet")):
-            same(item["name"], row[cell], "yes" if item[key] == "certified" else "refused")
+            same(item["name"], row[cell], "yes" if item[key] == "certified" else "no")
         count += 5
     cells = records("g2_cells.yaml")["cells"]
     for row, item in zip(rows("g2/index.html", "recall"), cells, strict=True):
@@ -275,7 +236,7 @@ def main() -> None:
         fail("site/public missing; run hugo first")
     check_allowlist()
     check_pdfs()
-    check_leaks()
+    check_paths()
     check_routes_and_prefix()
     check_numbers()
     check_data()

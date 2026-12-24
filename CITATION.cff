@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or the certification protocol, please cite it as below."
+message: "If you use this software or the certification protocol, please cite the article in preferred-citation."
 title: "rotcert: angle-aware conformal certification for oriented object detection"
 type: software
 version: 0.3.0
@@ -28,3 +28,15 @@ abstract: >-
   set, and recall certificates with explicit finite-reporting rules. Version
   0.3.0 adds the analysis code of the revised article, evaluated on DIOR-R,
   DOTA-v1.0, HRSID, DroneVehicle and CODrone.
+preferred-citation:
+  type: article
+  title: "Angle-aware conformal certification for oriented object detection in optical aerial imagery"
+  authors:
+    - family-names: "Fu"
+      given-names: "Zeyu"
+      orcid: "https://orcid.org/0009-0001-8329-0108"
+  journal: "Pattern Recognition"
+  volume: "186"
+  start: "115454"
+  year: 2027
+  doi: "10.1016/j.patcog.2026.115454"

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="wrap head">
-  <h1>No page at this address</h1>
-  <p>The box is far off this time. The <a href="{{ .Site.Home.RelPermalink }}">front page</a> has the harbour, the <a href="{{ "reproduce/" | relURL }}">code and the citation</a> are one page further.</p>
+  <h1>Page not found</h1>
+  <p>There is no page at this address. Go to the <a href="{{ .Site.Home.RelPermalink }}">front page</a> or to <a href="{{ "reproduce/" | relURL }}">Code and citation</a>.</p>
 </div>
 <div class="water404" aria-hidden="true"><svg viewBox="-297 -86 900 240" preserveAspectRatio="xMidYMid slice"><rect class="water" x="-900" y="-400" width="2400" height="900"/><path class="line" d="M-900 -30C-300 10 200 -60 1500 -20M-900 60C-300 100 300 20 1500 70M-900 130C-300 160 300 100 1500 140"/><g transform="translate(208 74) rotate(14) scale(2.6)">{{ partial "tug.html" . }}</g><g fill="none" stroke-width="3"><path stroke="#fff" stroke-dasharray="9 7" d="M-39 -15H39V15H-39z" transform="translate(208 74) rotate(14)"/><path stroke="var(--sig)" stroke-width="4.5" d="M-39 -15H39V15H-39z" transform="translate(98 -8) rotate(-31)"/></g></svg></div>
 {{ end }}

@@ -1,17 +1,17 @@
 {{ $d := .Site.Data.g2_planning }}
 <div class="wrap">
-<div class="scroll" tabindex="0" role="region" aria-label="What each class would need">
+<div class="scroll" tabindex="0" role="region" aria-label="Requirements by class">
 <table class="tab plan">
-  <thead><tr><th scope="col">Class</th><th scope="col" class="axis"><span class="ax"><i style="left:0%">0</i><i style="left:33.33%">β = 0.20</i><i style="left:66.67%">0.40</i></span></th><th scope="col">Miss share</th><th scope="col">Images</th><th scope="col">Decision</th></tr></thead>
+  <thead><tr><th scope="col">Class</th><th scope="col" class="axis"><span class="ax"><i style="left:0%">0</i><i style="left:33.33%">β = 0.20</i><i style="left:66.67%">0.40</i></span></th><th scope="col">Miss share</th><th scope="col">Images</th><th scope="col">Certificate or requirement</th></tr></thead>
   <tbody>
   {{- range $d.certified }}
   <tr><th scope="row">{{ partial "cls.html" .name }}</th><td class="axis"><span class="ax"><s class="yes" style="left:{{ printf "%.2f" (div (mul .r_hat 100) 0.6) }}%"></s></span></td><td class="num val">{{ printf "%.3f" .r_hat }}</td><td class="num imgs">needed {{ .floor }}</td><td class="say">certificate</td></tr>
   {{- end }}
   {{- range $d.finite }}
-  <tr><th scope="row">{{ partial "cls.html" .name }}</th><td class="axis"><span class="ax"><s style="left:{{ printf "%.2f" (div (mul .r_hat 100) 0.6) }}%"></s></span></td><td class="num val">{{ printf "%.3f" .r_hat }}</td><td class="num imgs">{{ lang.FormatNumber 0 .n_img }}</td><td class="say">too few: {{ replace (replace .readout "beta at least" "β of at least") "images," "more images," | replaceRE `^\+(\d+)(\d{3}) ` "$1,$2 " | strings.TrimPrefix "+" }}</td></tr>
+  <tr><th scope="row">{{ partial "cls.html" .name }}</th><td class="axis"><span class="ax"><s style="left:{{ printf "%.2f" (div (mul .r_hat 100) 0.6) }}%"></s></span></td><td class="num val">{{ printf "%.3f" .r_hat }}</td><td class="num imgs">{{ lang.FormatNumber 0 .n_img }}</td><td class="say">{{ replace (replace .readout "beta at least" "β of at least") "images," "more images," | replaceRE `^\+(\d+)(\d{3}) ` "$1,$2 " | strings.TrimPrefix "+" }}</td></tr>
   {{- end }}
   {{- range $d.unreachable }}
-  <tr><th scope="row">{{ partial "cls.html" .name }}</th><td class="axis"><span class="ax"><s style="left:{{ printf "%.2f" (div (mul .r_hat 100) 0.6) }}%"></s></span></td><td class="num val">{{ printf "%.3f" .r_hat }}</td><td class="num imgs">{{ lang.FormatNumber 0 .n_img }}</td><td class="say">out of reach: {{ replace (replace .readout "unreachable at beta=0.20; " "") "beta at least" "β of at least" }}</td></tr>
+  <tr><th scope="row">{{ partial "cls.html" .name }}</th><td class="axis"><span class="ax"><s style="left:{{ printf "%.2f" (div (mul .r_hat 100) 0.6) }}%"></s></span></td><td class="num val">{{ printf "%.3f" .r_hat }}</td><td class="num imgs">{{ lang.FormatNumber 0 .n_img }}</td><td class="say">{{ replace (replace .readout "unreachable at beta=0.20; " "") "beta at least" "β of at least" }}</td></tr>
   {{- end }}
   </tbody>
 </table>

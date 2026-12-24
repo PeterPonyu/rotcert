@@ -5,7 +5,7 @@
 </fieldset>
 <div class="scroll" tabindex="0" role="region" aria-label="Classes with a recall certificate">
 <table class="tab recall">
-  <thead><tr><th scope="col">Data set and detector</th><th scope="col">Classes with a certificate</th><th scope="col"></th><th scope="col" class="only020">Too few images</th><th scope="col" class="only020">Out of reach</th><th scope="col" class="only020">At β = 0.20</th></tr></thead>
+  <thead><tr><th scope="col">Data set and detector</th><th scope="col">Classes with a certificate</th><th scope="col"></th><th scope="col" class="only020">Too few images</th><th scope="col" class="only020">Miss share above β</th><th scope="col" class="only020">Classes at β = 0.20</th></tr></thead>
   <tbody>
   {{- range $d.cells }}
   <tr data-n="{{ .total }}" data-at='{"020":{{ .certified }},"025":{{ .at_025 }},"030":{{ .at_030 }},"040":{{ .at_040 }}}'>
@@ -16,5 +16,5 @@
   </tbody>
 </table>
 </div>
-<p class="note">Filled: certificate at confidence 1 − δ = 0.95. Dashed: refused. The counts at the four values of β are stored results; nothing is computed here. The reasons for a refusal were recorded at β = 0.20.</p>
+<p class="note">Filled: certificate at confidence 1 − δ = 0.95. Dashed: no certificate. The two columns of reasons refer to β = 0.20.</p>
 </div>

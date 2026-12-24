@@ -5,12 +5,12 @@
     <fieldset class="pick two-pick"><legend>Object</legend>
       <label><input type="radio" name="shape" value="tug" checked><b style="width:42px;height:16px"></b><span>Tug</span><small>2.6 : 1</small></label>
       <label><input type="radio" name="shape" value="tank"><b style="width:20px"></b><span>Tank</span><small>1 : 1</small></label></fieldset>
-    <label class="turn stack"><span>Turn the orange box past 90°. Its heading is written as <b id="seam-p">62°</b>, the true one is 80°.</span><input type="range" id="seam-angle" min="-90" max="90" step="1" value="62"></label>
-    <dl class="nums"><dt>Numbers differ by</dt><dt>Distance (GWD)</dt><dd id="seam-d">18°</dd><dd id="seam-g">3.7 m</dd></dl>
-    <svg class="plot" id="seam-plot" height="188" role="img" aria-labelledby="seam-plot-t"><title id="seam-plot-t">Against the written heading: the difference of the numbers jumps from 10 to 170 degrees at the seam, the Gaussian Wasserstein distance is the same on both sides.</title></svg>
+    <label class="turn stack"><span>Heading of the orange box: <b id="seam-p">62°</b>. True heading: 80°.</span><input type="range" id="seam-angle" min="-90" max="90" step="1" value="62"></label>
+    <dl class="nums"><dt>Difference of the angles</dt><dt>Distance (GWD)</dt><dd id="seam-d">18°</dd><dd id="seam-g">3.7 m</dd></dl>
+    <svg class="plot" id="seam-plot" height="188" role="img" aria-labelledby="seam-plot-t"><title id="seam-plot-t">By heading of the orange box: the difference of the angles jumps from 10 to 170 degrees at the seam, the Gaussian Wasserstein distance is the same on both sides.</title></svg>
   </div>
-  <div class="map">{{ partial "depth.html" . }}<svg id="seam" class="over" role="img" aria-label="A tug whose true heading is 80 degrees, with a predicted box that can be turned past 90 degrees."></svg></div>
+  <div class="map">{{ partial "depth.html" . }}<svg id="seam" class="over" role="img" aria-label="A tug whose true heading is 80 degrees, with a predicted box that can be rotated past 90 degrees."></svg></div>
 </div>
-<div class="wrap under"><p class="note">−90° and 90° are the same box, yet the difference of the two numbers jumps there. The distance does not. For the tank it stays at zero: no heading can be read from a square. Computed from the formula below. Drawing, not data.</p></div>
+<div class="wrap under"><p class="note">−90° and 90° describe the same box. The difference of the angles jumps there; the distance is continuous. For the square tank, the distance is zero at every heading. Illustration, computed from the formula below.</p></div>
 <template id="tug-drawing"><svg>{{ partial "tug.html" . }}</svg></template>
 <template id="tank-drawing"><svg>{{ partial "tank.html" . }}</svg></template>

@@ -1,0 +1,16 @@
+<div class="hero">
+  <div class="side">
+    <h1>{{ .Page.Title }}</h1>
+    <p>{{ .Page.Params.lede | markdownify }}</p>
+    <fieldset class="pick"><legend>Object</legend>
+      <label><input type="radio" name="object" value="ship" checked><b style="width:62px;height:9px"></b><span>Ship</span><small>7 : 1</small></label>
+      <label><input type="radio" name="object" value="tug"><b style="width:42px;height:16px"></b><span>Tug</span><small>2.6 : 1</small></label>
+      <label><input type="radio" name="object" value="tank"><b style="width:20px"></b><span>Tank</span><small>1 : 1</small></label></fieldset>
+    <label class="turn"><span>Radius <b id="rq">27 m</b></span><input type="range" id="radius" min="4" max="100" step="1" value="30"></label>
+    <dl class="nums"><dt>Centre within</dt><dt>Heading within</dt><dd id="rc">27 m</dd><dd id="rh">± 11°</dd></dl>
+    <p>Orange: predicted box. Thin lines: boxes at a distance of exactly one radius. Disc: range of the centre. Sector: range of the heading.</p>
+    <p>From a radius of (<i>w</i> − <i>h</i>) ⁄ (2√2) on, the set contains boxes of every heading; for a square, this holds at any radius.</p>
+  </div>
+  <div class="map">{{ partial "depth.html" . }}<svg id="cloud" class="over" role="img"></svg></div>
+</div>
+<div class="wrap under"><p class="note">Illustration with 70 random boxes, computed with the <a href="{{ "geometry/" | relURL }}">distance between rotated boxes</a>.</p></div>

@@ -1,0 +1,21 @@
+baseURL = "https://peterponyu.github.io/rotcert/"
+languageCode = "en"
+title = "RotCert: angle-aware conformal certification for oriented object detection"
+enableRobotsTXT = true
+canonifyURLs = false
+disableHugoGeneratorInject = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.goldmark.extensions]
+typographer = true
+
+[params]
+author = "Zeyu Fu"
+orcid = "0009-0001-8329-0108"
+github = "https://github.com/PeterPonyu/rotcert"
+zenodo = "https://doi.org/10.5281/zenodo.21392292"
+article = "https://doi.org/10.1016/j.patcog.2026.115454"
+description = "Conformal certificates for oriented object detection: method, results, code and data of the article in Pattern Recognition."

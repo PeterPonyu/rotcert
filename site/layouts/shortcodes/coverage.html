@@ -1,0 +1,17 @@
+{{ $d := .Site.Data.g1_cells }}
+<div class="wrap">
+<fieldset class="switch"><legend>Data set</legend>
+  {{ range slice (slice "all" "All") (slice "DIOR-R" "DIOR-R") (slice "DOTA-v1.0" "DOTA-v1.0") (slice "HRSC2016-MS" "HRSC2016-MS") }}<label><input type="radio" name="set" value="{{ index . 0 }}"{{ if eq (index . 0) "all" }} checked{{ end }}><span>{{ index . 1 }}</span></label>{{ end }}
+</fieldset>
+<div class="scroll" tabindex="0" role="region" aria-label="Coverage of the location certificates">
+<table class="tab cover">
+  <thead><tr><th scope="col">Data set and detector</th><th scope="col" class="axis"><span class="ax"><i style="left:4%">0.75</i><i style="left:24%">0.80</i><i style="left:44%">0.85</i><i style="left:64%">0.90</i><i style="left:84%">0.95</i></span></th><th scope="col">Coverage</th><th scope="col">Interval</th><th scope="col">Kind of interval</th></tr></thead>
+  <tbody>
+  {{- range $d.cells }}
+  {{- $l := mul (sub .lo 0.74) 400 }}{{ $h := mul (sub .hi 0.74) 400 }}{{ $c := mul (sub .coverage 0.74) 400 }}
+  <tr data-set="{{ .dataset }}"><th scope="row">{{ partial "nb.html" .label }}</th><td class="axis"><span class="ax"><u style="left:{{ printf "%.2f" $l }}%;width:{{ printf "%.2f" (sub $h $l) }}%"{{ if eq .interval "reseed" }} class="re"{{ end }}></u><s class="yes" style="left:{{ printf "%.2f" $c }}%"></s></span></td><td class="num val">{{ printf "%.4f" .coverage }}</td><td class="num range">{{ printf "%.4f" .lo }} to {{ printf "%.4f" .hi }}</td><td class="kind">{{ if eq .interval "bca" }}95 % (BCa bootstrap){{ else }}range of 20 splits{{ end }}</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+</div>
+</div>

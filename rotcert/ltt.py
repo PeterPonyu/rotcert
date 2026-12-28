@@ -38,9 +38,7 @@ def _kl_bernoulli(a: float, b: float) -> float:
 
 def hb_pvalue(y: np.ndarray, alpha: float) -> float:
     """Hoeffding-Bentkus p-value testing ``H0: E[Y] >= alpha`` for ``Y`` bounded in
-    ``[0, 1]`` (Bates et al. 2021, eq. 3). See ``asr_gate.ltt.hb_pvalue`` for the full
-    derivation; identical construction, reproduced here to keep ``rotcert`` dependency-
-    free of ``asr-gate``."""
+    ``[0, 1]`` (Bates et al. 2021, eq. 3)."""
     y = np.asarray(y, dtype=float)
     if y.ndim != 1 or y.size == 0:
         raise ValueError("hb_pvalue: y must be a non-empty 1-D array")
@@ -59,8 +57,7 @@ def hb_pvalue(y: np.ndarray, alpha: float) -> float:
 
 def eb_pvalue(y: np.ndarray, alpha: float) -> float:
     """Empirical-Bernstein p-value testing ``H0: E[Y] >= alpha``, adaptive to the
-    sample variance of ``y`` (Maurer & Pontil 2009). See ``asr_gate.ltt.eb_pvalue`` for
-    the full derivation; identical construction."""
+    sample variance of ``y`` (Maurer & Pontil 2009)."""
     y = np.asarray(y, dtype=float)
     if y.ndim != 1 or y.size == 0:
         raise ValueError("eb_pvalue: y must be a non-empty 1-D array")
@@ -89,7 +86,7 @@ def build_lambda_grid(
     """Default candidate confidence-threshold grid: quantiles of ``scores`` (detection
     confidences), ascending, deduplicated, capped at the ``1 - min_accept_frac``
     quantile so the most-conservative candidate does not retain a near-empty
-    detection set (mirrors ``asr_gate.ltt.build_lambda_grid``'s power rationale)."""
+    detection set."""
     scores = np.asarray(scores, dtype=float)
     if scores.size == 0:
         raise ValueError("build_lambda_grid: scores must be non-empty")
@@ -128,8 +125,8 @@ def ltt_certify_matrix(
         ``delta/K``, select the passing lambda with the SMALLEST value, i.e. the
         most detections retained / least conservative among the valid ones) or
         ``"fixed-sequence"`` (walk from the most conservative -- highest -- lambda
-        downward, stop at the first non-rejection; kept for parity with
-        ``asr_gate.ltt``, mainly for the pilot-failure regression test).
+        downward, stop at the first non-rejection; kept
+        mainly for the pilot-failure regression test).
     p_value:
         ``"eb"`` (default) or ``"hb"``; see :func:`eb_pvalue` / :func:`hb_pvalue`.
 

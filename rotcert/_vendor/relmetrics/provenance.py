@@ -1,6 +1,6 @@
 """Provenance stamping for result dicts.
 
-Portfolio rule: results only change by re-running analysis code, and every
+Results only change by re-running analysis code, and every
 result JSON must be traceable to the exact code, seed(s), and environment
 that produced it. :func:`stamp_result` embeds that trace under the
 ``"provenance"`` key so downstream figure scripts and manuscripts can verify

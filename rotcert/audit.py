@@ -30,7 +30,7 @@ square-excluded re-run is a documented follow-up.
 
 The confirmatory Holm-8 (design §1 C2, §4.5) -- family size never hardcoded
 --------------------------------------------------------------------------------
-Mirrors ``asr-gate/asr_gate/audit.py``'s rule: the Holm family size is ALWAYS
+The Holm family size is ALWAYS
 ``len(cells)``, the roster actually assembled by the caller -- never a literal ``8``
 baked into this module. The design's own headline number (2 baselines x 2 detectors x
 2 datasets = 8) is simply what that roster evaluates to once both detectors and both

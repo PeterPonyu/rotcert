@@ -2,7 +2,7 @@
 
 Why blocked
 -----------
-Portfolio datasets are clustered: multiple forecasts per weather event,
+Evaluation data are often clustered: multiple forecasts per weather event,
 multiple rollouts per robot initialization, multiple relaxations per
 material. Resampling individual samples i.i.d. understates variance. Here
 the resampling unit is the BLOCK (``block_ids`` = event / group / init id):
@@ -329,7 +329,7 @@ def nested_bootstrap(
     the outermost blocks with replacement, then within each drawn block draws
     the next level with replacement, and so on; within the finest block the
     individual rows are resampled with replacement (that innermost row level is
-    the seed level under the portfolio's one-row-per-seed convention). This is
+    the seed level under the one-row-per-seed convention). This is
     the honest nested random-effects resample: a level's variance only enters
     when the level above it was also resampled.
 
